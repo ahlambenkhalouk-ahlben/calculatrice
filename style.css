@@ -1,0 +1,28 @@
+:root{--bg:#dde3ea;--body:#edf0f4;--key:#fff;--keytx:#1b2230;--fn:#cfd7e3;--op:#b9c5d9;--clr:#efb9ad;--eq:#f0a020;--eqtx:#2a1800;--edge:rgba(20,30,50,.22);--shadow:rgba(20,30,50,.22);
+--lcd:#b7d0ae;--lcdtx:#142a19;--lcdsoft:#48684c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131a;--body:#1a1f2c;--key:#2c3548;--keytx:#e8ecf4;--fn:#232a3b;--op:#35405a;--clr:#6b3a38;--eq:#ffb347;--edge:rgba(0,0,0,.55);--shadow:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#10131a;--body:#1a1f2c;--key:#2c3548;--keytx:#e8ecf4;--fn:#232a3b;--op:#35405a;--clr:#6b3a38;--eq:#ffb347;--edge:rgba(0,0,0,.55);--shadow:rgba(0,0,0,.6)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--keytx);display:grid;place-items:center;padding:16px;font-family:'Sora',system-ui,sans-serif}
+.calc{width:min(100%,400px);background:var(--body);border-radius:24px;padding:14px;box-shadow:0 18px 40px var(--shadow)}
+.lcd{background:var(--lcd);color:var(--lcdtx);border-radius:14px;padding:8px 14px 10px;font-family:'Share Tech Mono',ui-monospace,monospace;box-shadow:inset 0 3px 8px rgba(0,0,0,.28);margin-bottom:14px}
+.flags{display:flex;gap:10px;font-size:12px;color:var(--lcdsoft);height:16px}
+#tape{height:3.9em;overflow-y:auto;display:flex;flex-direction:column;align-items:flex-end;font-size:14px;color:var(--lcdsoft);scrollbar-width:thin}
+.tp{all:unset;cursor:pointer;text-align:right;padding:1px 0;max-width:100%;overflow-wrap:anywhere;line-height:1.3}
+.tp:hover{color:var(--lcdtx)}
+.tp:focus-visible{outline:2px solid var(--lcdtx)}
+#ex{text-align:right;font-size:22px;min-height:30px;overflow-wrap:anywhere;margin-top:4px}
+#re{text-align:right;font-size:38px;line-height:1.15;min-height:44px;overflow-wrap:anywhere}
+#re.live{color:var(--lcdsoft)}
+#pad{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+#pad button{font:600 17px 'Sora',system-ui,sans-serif;height:48px;border:0;border-radius:12px;background:var(--key);color:var(--keytx);box-shadow:0 3px 0 var(--edge);cursor:pointer;padding:0;touch-action:manipulation}
+#pad button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+#pad button:focus-visible{outline:2px solid var(--eq);outline-offset:2px}
+#pad .fn{background:var(--fn);font-size:14px}
+#pad .op{background:var(--op);font-size:20px}
+#pad .clr{background:var(--clr)}
+#pad .mod.on{background:var(--eq);color:var(--eqtx)}
+#pad .eq{background:var(--eq);color:var(--eqtx);font-size:26px;grid-row:span 2;height:auto}
+#pad .w2{grid-column:span 2}
+@media (prefers-reduced-motion:reduce){#pad button:active{transform:none}}
